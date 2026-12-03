@@ -49,9 +49,9 @@ const projectsData = [
     status: 'CONCLUÍDO',
     logoUrl: '/radar-logo.svg',
     screenshots: [
-      { url: '/radar-1.webp?v=pages', label: 'Panorama e filtros do Radar Global' },
-      { url: '/radar-2.webp?v=pages', label: 'Principais notícias do dia' },
-      { url: '/radar-3.webp?v=pages', label: 'Principais notícias da semana' }
+      { url: '/radar-1.webp?v=feed', label: 'Panorama do Radar' },
+      { url: '/radar-2.webp?v=feed', label: 'Notícias do dia' },
+      { url: '/radar-3.webp?v=feed', label: 'Notícias da semana' }
     ],
     description: {
       desafio: 'Acompanhar notícias geopolíticas de várias fontes e em outros idiomas.',
