@@ -122,26 +122,41 @@ const landingPagesData = [
   }
 ];
 
+function fadeGalleryImage(image, animate) {
+  image.getAnimations().find(animation => animation.id === 'gallery-fade')?.cancel();
+
+  if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const fade = image.animate([{ opacity: 0.55 }, { opacity: 1 }], {
+    duration: 180,
+    easing: 'cubic-bezier(0.23, 1, 0.32, 1)'
+  });
+  fade.id = 'gallery-fade';
+}
+
 function ProjectCardGallery({ screenshots, onOpenModal, projectTitle }) {
-  const [currentIdx, setCurrentIdx] = useState(0);
+  const [{ currentIdx, animate }, setGallery] = useState({ currentIdx: 0, animate: false });
 
   if (!screenshots || screenshots.length === 0) return null;
 
-  const handleNext = (e) => {
-    e.stopPropagation();
-    setCurrentIdx((prev) => (prev + 1) % screenshots.length);
-  };
-
-  const handlePrev = (e) => {
-    e.stopPropagation();
-    setCurrentIdx((prev) => (prev - 1 + screenshots.length) % screenshots.length);
+  const moveGallery = (event, step) => {
+    event.stopPropagation();
+    const animate = event.detail > 0;
+    setGallery(({ currentIdx }) => ({
+      currentIdx: (currentIdx + step + screenshots.length) % screenshots.length,
+      animate
+    }));
   };
 
   const currentItem = screenshots[currentIdx];
+  const openGallery = (event) => {
+    event.stopPropagation();
+    onOpenModal(screenshots, currentIdx, projectTitle, event.detail > 0);
+  };
 
   return (
     <div
-      onClick={() => onOpenModal(screenshots, currentIdx, projectTitle)}
+      onClick={openGallery}
       style={{
         position: 'relative',
         width: '100%',
@@ -158,6 +173,7 @@ function ProjectCardGallery({ screenshots, onOpenModal, projectTitle }) {
         src={currentItem.url}
         alt={currentItem.label}
         loading="lazy"
+        onLoad={(event) => fadeGalleryImage(event.currentTarget, animate)}
         style={{
           width: '100%',
           height: '100%',
@@ -189,10 +205,7 @@ function ProjectCardGallery({ screenshots, onOpenModal, projectTitle }) {
       <button
         type="button"
         aria-label={`Ampliar imagem de ${projectTitle}: ${currentItem.label}`}
-        onClick={(event) => {
-          event.stopPropagation();
-          onOpenModal(screenshots, currentIdx, projectTitle);
-        }}
+        onClick={openGallery}
         className="expand-overlay"
         style={{
           position: 'absolute',
@@ -218,7 +231,7 @@ function ProjectCardGallery({ screenshots, onOpenModal, projectTitle }) {
       {screenshots.length > 1 && (
         <>
           <button
-            onClick={handlePrev}
+            onClick={(event) => moveGallery(event, -1)}
             style={{
               position: 'absolute',
               top: '50%',
@@ -242,7 +255,7 @@ function ProjectCardGallery({ screenshots, onOpenModal, projectTitle }) {
             <ChevronLeft size={16} />
           </button>
           <button
-            onClick={handleNext}
+            onClick={(event) => moveGallery(event, 1)}
             style={{
               position: 'absolute',
               top: '50%',
@@ -283,7 +296,7 @@ function ProjectCardGallery({ screenshots, onOpenModal, projectTitle }) {
                 key={dotIdx}
                 onClick={(e) => {
                   e.stopPropagation();
-                  setCurrentIdx(dotIdx);
+                  setGallery({ currentIdx: dotIdx, animate: e.detail > 0 });
                 }}
                 style={{
                   width: dotIdx === currentIdx ? '16px' : '6px',
@@ -364,15 +377,17 @@ export default function Projetos() {
     isOpen: false,
     screenshots: [],
     currentIndex: 0,
-    title: ''
+    title: '',
+    animate: false
   });
 
-  const openModal = (screenshots, index, title) => {
+  const openModal = (screenshots, index, title, animate) => {
     setModalState({
       isOpen: true,
       screenshots,
       currentIndex: index,
-      title
+      title,
+      animate
     });
   };
 
@@ -380,17 +395,11 @@ export default function Projetos() {
     setModalState((prev) => ({ ...prev, isOpen: false }));
   };
 
-  const modalNext = () => {
+  const moveModal = (step, animate = false) => {
     setModalState((prev) => ({
       ...prev,
-      currentIndex: (prev.currentIndex + 1) % prev.screenshots.length
-    }));
-  };
-
-  const modalPrev = () => {
-    setModalState((prev) => ({
-      ...prev,
-      currentIndex: (prev.currentIndex - 1 + prev.screenshots.length) % prev.screenshots.length
+      currentIndex: (prev.currentIndex + step + prev.screenshots.length) % prev.screenshots.length,
+      animate
     }));
   };
 
@@ -399,8 +408,8 @@ export default function Projetos() {
     const handleKeyDown = (e) => {
       if (!modalState.isOpen) return;
       if (e.key === 'Escape') closeModal();
-      if (e.key === 'ArrowRight' && modalState.screenshots.length > 1) modalNext();
-      if (e.key === 'ArrowLeft' && modalState.screenshots.length > 1) modalPrev();
+      if (e.key === 'ArrowRight' && modalState.screenshots.length > 1) moveModal(1);
+      if (e.key === 'ArrowLeft' && modalState.screenshots.length > 1) moveModal(-1);
     };
 
     window.addEventListener('keydown', handleKeyDown);
@@ -512,6 +521,7 @@ export default function Projetos() {
             <img
               src={currentModalItem.url}
               alt={currentModalItem.label}
+              onLoad={(event) => fadeGalleryImage(event.currentTarget, modalState.animate)}
               style={{
                 maxWidth: '100%',
                 maxHeight: '80vh',
@@ -526,7 +536,7 @@ export default function Projetos() {
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    modalPrev();
+                    moveModal(-1, e.detail > 0);
                   }}
                   style={{
                     position: 'absolute',
@@ -553,7 +563,7 @@ export default function Projetos() {
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
-                    modalNext();
+                    moveModal(1, e.detail > 0);
                   }}
                   style={{
                     position: 'absolute',
