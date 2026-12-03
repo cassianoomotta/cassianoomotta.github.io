@@ -97,7 +97,47 @@
 .project-description {
   display: grid;
   gap: 0.7rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0.6rem;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.project-disclosure {
+  margin-bottom: 1rem;
+}
+
+.project-disclosure summary {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: fit-content;
+  min-height: 44px;
+  border-radius: 4px;
+  color: #7dd3fc;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+
+.project-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-disclosure summary:focus-visible {
+  outline: 2px solid var(--ai-secondary);
+  outline-offset: 3px;
+}
+
+.project-disclosure[open] summary svg {
+  transform: rotate(180deg);
+}
+
+.project-disclosure-content {
+  display: grid;
+  gap: 0.8rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.25);
+  padding-top: 0.75rem;
   color: var(--text-dim);
   font-size: 0.95rem;
   line-height: 1.5;
@@ -119,6 +159,18 @@
   background: rgba(0, 242, 254, 0.08);
   border-color: var(--ai-secondary);
   color: var(--ai-secondary);
+}
+
+.project-unavailable:disabled {
+  min-height: 46px;
+  padding: 0.75rem 1rem;
+  border: 1px solid #3b414c;
+  border-radius: 4px;
+  background: #181c24;
+  color: #a8afba;
+  cursor: default;
+  font-size: 0.9rem;
+  opacity: 1;
 }
 
 .project-card:hover {

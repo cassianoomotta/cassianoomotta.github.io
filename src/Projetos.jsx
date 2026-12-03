@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { FileText, ArrowUpRight, ChevronLeft, ChevronRight, Maximize2, X, ExternalLink } from 'lucide-react';
+import { FileText, ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Maximize2, X, ExternalLink } from 'lucide-react';
 import './Projetos.css';
 
 const projectsData = [
@@ -15,11 +15,12 @@ const projectsData = [
       { url: '/techfitness-4.webp?v=v10', label: 'Dashboard do Aluno (Cockpit RPG & Gamificação)' }
     ],
     description: {
-      desafio: 'Academias, personais e assessorias enfrentam alta evasão por falta de engajamento contínuo, dificuldade no acompanhamento biométrico e ausência de percepção tangível de evolução física.',
-      solucao: 'Ecossistema SaaS B2B/B2C completo em Next.js 16 (React 19) com gamificação RPG imersiva (níveis, XP, streaks, Liga dos Titãs e mural social de check-in), motor de monitoramento biométrico com gráficos em curvas e Copilot de IA (Gemini/OpenAI) para prescrição periodizada.',
-      impacto: 'Projetado para maximizar a retenção e consistência dos usuários através de dopamina visual e execução guiada ("Hora do Show"), enquanto entrega aos treinadores controle de dados e medidas corporais completo e escala ágil na prescrição de treinos.'
+      desafio: 'Acompanhar alunos, treinos e evolução física em um só lugar.',
+      solucao: 'Criei um painel para treinadores e uma área do aluno com metas e registro de treinos.',
+      impacto: 'O treinador consulta medidas e prescreve treinos. O aluno acompanha sua evolução.'
     },
-    tech: ['Next.js 16', 'React 19', 'Tailwind CSS v4', 'TypeScript', 'Prisma ORM', 'Supabase', 'NextAuth RBAC', 'Bézier Charts SVG', 'Gemini & OpenAI IA', 'RPG Gamification Engine'],
+    details: 'O painel usa gráficos de evolução e oferece um assistente de IA para prescrição periodizada. Na área do aluno, treinos e check-ins alimentam níveis, XP, sequências e a Liga dos Titãs.',
+    tech: ['Next.js', 'TypeScript', 'Supabase', 'IA', 'React', 'Tailwind CSS', 'Prisma', 'NextAuth', 'Gráficos SVG', 'Gemini', 'OpenAI'],
     link: 'https://github.com/cassianoomotta/TechFitness',
     demoUrl: 'https://tech-fitness.vercel.app/'
   },
@@ -34,11 +35,12 @@ const projectsData = [
       { url: '/arandu-4.webp?v=v11', label: 'Painel Admin, Pipeline & Métricas IA' }
     ],
     description: {
-      desafio: 'Executivos perdem horas em buscas manuais, necessitando de inteligência curada e gestão automatizada de pipeline de leads.',
-      solucao: 'Arquitetura SaaS autônoma com Multi-Agent AI (Gemini): combina agentes de curadoria/síntese a um dashboard interativo em tempo real.',
-      impacto: 'Desenvolvido para automatizar a leitura diária de executivos, entregando resumos sintéticos curados por IA e fornecendo a estrutura completa para conversão de leads.'
+      desafio: 'Encontrar notícias relevantes e organizar o acompanhamento de contatos comerciais.',
+      solucao: 'Um portal com curadoria de notícias por IA e um painel para gerenciar leads.',
+      impacto: 'A equipe consulta resumos e acompanha os contatos em um fluxo centralizado.'
     },
-    tech: ['Python', 'FastAPI', 'Multi-Agent AI', 'Gemini API', 'SQL Database', 'SaaS Architecture', 'Real-time Pipeline'],
+    details: 'Agentes com Gemini selecionam e sintetizam notícias. O painel administrativo acompanha o processamento das matérias, as métricas da curadoria e as etapas do funil de leads.',
+    tech: ['Python', 'FastAPI', 'Gemini', 'SQL', 'Agentes de IA'],
     link: 'https://github.com/cassianoomotta/arandu',
     demoUrl: 'https://arandu-tau.vercel.app/'
   },
@@ -52,11 +54,12 @@ const projectsData = [
       { url: '/radar-3.webp?v=pages', label: 'Principais notícias da semana' }
     ],
     description: {
-      desafio: 'Acompanhar notícias geopolíticas em várias fontes exige alternar entre sites, comparar manchetes repetidas e ler em outros idiomas.',
-      solucao: 'Um pipeline em Python consulta 14 fontes RSS em paralelo, filtra e deduplica manchetes e traduz títulos e resumos para o português. O GitHub Actions agenda a atualização do feed a cada 15 minutos e publica a página no GitHub Pages.',
-      impacto: 'O leitor acompanha as notícias do dia e da semana em um só lugar, com busca, filtros temáticos e links para as fontes. A página carrega o feed já processado, sem esperar pela próxima coleta.'
+      desafio: 'Acompanhar notícias geopolíticas de várias fontes e em outros idiomas.',
+      solucao: 'O Radar reúne 14 fontes RSS, filtra manchetes repetidas e traduz títulos e resumos.',
+      impacto: 'O leitor consulta as notícias do dia e da semana em português, com busca e filtros.'
     },
-    tech: ['Python', 'RSS', 'Pytest', 'JavaScript', 'GitHub Actions', 'GitHub Pages'],
+    details: 'A coleta em Python roda em paralelo e é agendada a cada 15 minutos pelo GitHub Actions. O GitHub Pages entrega o feed já processado, com links para as fontes originais.',
+    tech: ['Python', 'RSS', 'GitHub Actions', 'GitHub Pages', 'JavaScript', 'Pytest'],
     link: 'https://github.com/cassianoomotta/app-noticias',
     demoUrl: 'https://cassianoomotta.github.io/app-noticias/'
   },
@@ -72,21 +75,23 @@ const projectsData = [
       { url: '/geoalerta-4.webp?v=v3', label: 'Gestão de Abrigos, Recursos & Equipes de Resgate' }
     ],
     description: {
-      desafio: 'Comunidades e órgãos de Defesa Civil e Corpo de Bombeiros enfrentam tempos de resposta lentos e canais convencionais saturados em desastres climáticos (inundações, deslizamentos, alagamentos e incêndios), sem dados georreferenciados em tempo real para triagem ágil, alocação de donativos e controle de abrigos.',
-      solucao: 'Ecossistema modular de gestão de crises em Next.js 16 (React 19) e Supabase (PostGIS): PWA cidadão 1-clique com GPS nativo e fotos, gabinete de crise com mapa tático interativo (Leaflet), priorização automática por manchas de inundação (Turf.js), tabela operacional com despacho rápido para Waze/Maps, telemetria GPS contínua de equipes em campo (heartbeat 10s), e gestão de abrigos humanos e inclusivos (pet friendly) e donativos.',
-      impacto: 'Centralização do comando operacional em uma única plataforma em tempo real, eliminando a perda de tempo em triagens manuais, acelerando o socorro a vítimas e garantindo governança com exportação de dados para auditoria pública.'
+      desafio: 'Organizar pedidos de ajuda e recursos durante desastres.',
+      solucao: 'Registro de ocorrências pelo celular e painel de crise com mapa.',
+      impacto: 'Reúne ocorrências, equipes e abrigos para apoiar a coordenação do atendimento.'
     },
-    tech: ['Next.js 16', 'React 19', 'Tailwind CSS', 'TypeScript', 'Supabase Realtime', 'PostgreSQL PostGIS', 'Leaflet.js', 'Turf.js', 'PWA 1-Clique', 'GPS Telemetry', 'Crisis Management']
+    details: 'O registro inclui localização e fotos. O painel cruza ocorrências com áreas de inundação e reúne a gestão de equipes em campo, abrigos e donativos, com exportação em CSV.',
+    tech: ['Next.js', 'Supabase', 'PostGIS', 'Leaflet', 'TypeScript', 'React', 'Tailwind CSS', 'Turf.js', 'PWA']
   },
   {
     title: 'Adaptador de Currículo para Vagas',
     status: 'EM_DESENVOLVIMENTO',
     icon: <FileText size={26} />,
     description: {
-      desafio: 'Adaptar um currículo para cada vaga exige identificar os requisitos da oportunidade e selecionar as experiências relevantes do candidato.',
-      solucao: 'A aplicação cruza o currículo exportado do LinkedIn com a descrição da vaga, gera uma versão em PDF e destaca requisitos sem correspondência no perfil enviado.',
-      impacto: 'O candidato pode revisar as experiências que ganharam destaque e identificar lacunas antes de enviar o currículo.'
+      desafio: 'Adaptar o currículo aos requisitos de cada vaga.',
+      solucao: 'A ferramenta compara o perfil do LinkedIn com a vaga e gera um currículo em PDF.',
+      impacto: 'O candidato revisa as experiências destacadas antes de enviar o documento.'
     },
+    details: 'O fluxo extrai as informações do PDF do LinkedIn, compara experiências e habilidades com a descrição da vaga e sinaliza requisitos sem correspondência no perfil enviado.',
     tech: ['Next.js', 'TypeScript', 'Gemini', 'Puppeteer']
   },
   {
@@ -94,11 +99,12 @@ const projectsData = [
     status: 'EM_DESENVOLVIMENTO',
     logoUrl: '/agro-logo.svg',
     description: {
-      desafio: 'A extração manual de dados sensíveis de documentos agrícolas era lenta e vulnerável a erros, exigindo 100% de privacidade (sem tráfego em APIs de nuvens públicas).',
-      solucao: 'Arquitetura híbrida e offline-first: une Regex determinístico de alta velocidade com LLM local (Gemma 3 via Ollama - temp 0) e fallback de OCR (Tesseract) para PDFs digitalizados.',
-      impacto: 'Estruturação automática e exportação limpa para relatórios/Excel com Zero Data Leak, garantindo precisão total sem alucinações da IA.'
+      desafio: 'Extrair dados de documentos agrícolas sem depender de digitação manual.',
+      solucao: 'A ferramenta combina regras, leitura de PDFs digitalizados e IA local.',
+      impacto: 'Os dados extraídos ficam estruturados para revisão e exportação em planilhas.'
     },
-    tech: ['Node.js', 'Gemma 3', 'Ollama', 'Tesseract OCR', 'Excel Export', 'Offline-First']
+    details: 'Expressões regulares e um modelo Gemma 3 via Ollama processam o conteúdo localmente. O Tesseract lê PDFs digitalizados e os dados podem ser exportados para Excel.',
+    tech: ['Node.js', 'Gemma 3', 'Ollama', 'Tesseract OCR']
   }
 ];
 
@@ -112,10 +118,11 @@ const landingPagesData = [
       { url: '/ju-eventos-2.webp', label: 'Monte sua festa e escolha as peças' }
     ],
     description: {
-      desafio: 'Reunir serviços, fotos de decorações e opções de locação num só lugar, facilitando o pedido de orçamento.',
-      solucao: 'Criei uma landing page responsiva com galeria de trabalhos, catálogo de peças e um montador de festa. O cliente pode salvar a seleção no navegador e revisar o pedido no WhatsApp antes de enviar.',
-      impacto: 'O orçamento começa com informações como tema, data, local e peças escolhidas. Isso ajuda o cliente a organizar o pedido e dá à Ju contexto para confirmar valores e disponibilidade.'
+      desafio: 'Reunir serviços, decorações e opções de locação em um só lugar.',
+      solucao: 'Criei uma landing page com galeria, catálogo de peças e montador de festas.',
+      impacto: 'O cliente leva a seleção e os dados do evento para o pedido de orçamento no WhatsApp.'
     },
+    details: 'O montador salva o rascunho no navegador. O cliente pode incluir tema, data, local e peças e revisar a mensagem antes de enviar. A Ju confirma valores e disponibilidade na conversa.',
     tech: ['React', 'TypeScript', 'CSS', 'Vite', 'localStorage'],
     demoUrl: 'https://ju-eventos.netlify.app/',
     demoLabel: 'Acessar landing page'
@@ -315,8 +322,20 @@ function ProjectCardGallery({ screenshots, onOpenModal, projectTitle }) {
   );
 }
 
+function ProjectTechnologies({ technologies, label }) {
+  return (
+    <ul className="project-tech mono-text" aria-label={label}>
+      {technologies.map(technology => (
+        <li key={technology} className="tech-badge">{technology}</li>
+      ))}
+    </ul>
+  );
+}
+
 function ProjectCard({ project, onOpenModal }) {
   const inDevelopment = project.status === 'EM_DESENVOLVIMENTO';
+  const featuredTechnologies = project.tech.slice(0, 4);
+  const otherTechnologies = project.tech.slice(4);
 
   return (
     <article className="project-card">
@@ -344,29 +363,41 @@ function ProjectCard({ project, onOpenModal }) {
           <p><strong>Solução</strong>{project.description.solucao}</p>
           <p><strong>Impacto</strong>{project.description.impacto}</p>
         </div>
+
+        <details className="project-disclosure">
+          <summary>
+            <ChevronDown size={16} aria-hidden="true" />
+            <span>Ver detalhes do projeto</span>
+          </summary>
+          <div className="project-disclosure-content">
+            <p>{project.details}</p>
+            {otherTechnologies.length > 0 && (
+              <ProjectTechnologies technologies={otherTechnologies} label="Outras tecnologias" />
+            )}
+          </div>
+        </details>
       </div>
 
       <div className="project-details">
-        <ul className="project-tech mono-text" aria-label="Tecnologias">
-          {project.tech.map(technology => (
-            <li key={technology} className="tech-badge">{technology}</li>
-          ))}
-        </ul>
+        <ProjectTechnologies technologies={featuredTechnologies} label="Tecnologias principais" />
 
-        {(project.demoUrl || project.link) && (
-          <div className="project-links">
-            {project.demoUrl && (
-              <a className="btn-ai project-demo-link" href={project.demoUrl} target="_blank" rel="noreferrer">
-                {project.demoLabel ?? 'Acessar aplicação'} <ExternalLink size={16} />
-              </a>
-            )}
-            {project.link && (
-              <a className="btn-ai" href={project.link} target="_blank" rel="noreferrer">
-                Analisar código <ArrowUpRight size={16} />
-              </a>
-            )}
-          </div>
-        )}
+        <div className="project-links">
+          {project.demoUrl && (
+            <a className="btn-ai project-demo-link" href={project.demoUrl} target="_blank" rel="noreferrer">
+              {project.demoLabel ?? 'Acessar aplicação'} <ExternalLink size={16} />
+            </a>
+          )}
+          {project.link && (
+            <a className="btn-ai" href={project.link} target="_blank" rel="noreferrer">
+              Analisar código <ArrowUpRight size={16} />
+            </a>
+          )}
+          {inDevelopment && !project.demoUrl && !project.link && (
+            <button className="project-unavailable mono-text" type="button" disabled>
+              Em desenvolvimento
+            </button>
+          )}
+        </div>
       </div>
     </article>
   );
