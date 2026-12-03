@@ -6,7 +6,8 @@ const projectsData = [
   {
     title: 'TechFitness',
     status: 'CONCLUÍDO',
-    logoUrl: '/techfitness-logo.webp',
+    logoUrl: '/techfitness-icon.png',
+    lightLogoBackground: true,
     screenshots: [
       { url: '/techfitness-1.webp?v=v9', label: 'Landing Page & Apresentação SaaS' },
       { url: '/techfitness-2.webp?v=v9', label: 'Portal de Login & Autenticação' },
@@ -62,7 +63,8 @@ const projectsData = [
   {
     title: 'GeoAlerta',
     status: 'EM_DESENVOLVIMENTO',
-    logoUrl: '/geoalerta-logo.svg',
+    logoUrl: '/geoalerta-logo.png',
+    lightLogoBackground: true,
     screenshots: [
       { url: '/geoalerta-1.webp?v=v3', label: 'PWA Cidadão (Registro 1-Clique & GPS Nativo)' },
       { url: '/geoalerta-2.webp?v=v3', label: 'Painel Tático Digital (Mapa Leaflet & Manchas de Risco)' },
@@ -306,12 +308,15 @@ function ProjectCard({ project, onOpenModal }) {
   return (
     <article className="project-card">
       <div className="project-card-header">
-        <div className="project-logo" aria-hidden="true">
+        <div className={`project-logo${project.lightLogoBackground ? ' project-logo-light' : ''}`} aria-hidden="true">
           {project.logoUrl ? <img src={project.logoUrl} alt="" /> : project.icon}
         </div>
-        <span className={`project-status mono-text${inDevelopment ? ' wip' : ''}`}>
-          {inDevelopment ? 'Em desenvolvimento' : 'Concluído'}
-        </span>
+        <div className="project-card-identity">
+          <h3>{project.title}</h3>
+          <span className={`project-status mono-text${inDevelopment ? ' wip' : ''}`}>
+            {inDevelopment ? 'Em desenvolvimento' : 'Concluído'}
+          </span>
+        </div>
       </div>
 
       <ProjectCardGallery
@@ -321,7 +326,6 @@ function ProjectCard({ project, onOpenModal }) {
       />
 
       <div className="project-body">
-        <h3>{project.title}</h3>
         <div className="project-description">
           <p><strong>Desafio</strong>{project.description.desafio}</p>
           <p><strong>Solução</strong>{project.description.solucao}</p>
