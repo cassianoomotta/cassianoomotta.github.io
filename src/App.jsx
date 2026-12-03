@@ -97,9 +97,10 @@ function App() {
           </h2>
         </div>
         <nav className="header-nav">
-          <a href="#sobre" className="nav-link mono-text">01. Sobre</a>
-          <a href="#projetos" className="nav-link mono-text">02. Projetos</a>
-          <a href="#skills" className="nav-link mono-text">03. Stack</a>
+          <a href="#sobre" className="nav-link mono-text">Sobre</a>
+          <a href="#projetos" className="nav-link mono-text">Projetos</a>
+          <a href="#landing-pages" className="nav-link mono-text">Landing pages</a>
+          <a href="#skills" className="nav-link mono-text">Stack</a>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span className="status-dot"></span>
             <span className="mono-text" style={{ fontSize: '0.8rem', color: '#10b981' }}>SYSTEM ONLINE</span>
@@ -168,7 +169,7 @@ function App() {
 
               {/* The Image with Clip-Path Reveal */}
               <img
-                src="/profile.png"
+                src="/profile.webp"
                 alt="Cassiano"
                 className={scanProgress === 100 ? "image-ready" : ""}
                 style={{

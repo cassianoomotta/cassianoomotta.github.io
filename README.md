@@ -23,11 +23,16 @@ Este projeto foi construído utilizando metodologias de **AI Product Development
 ## 🔗 Projetos em Destaque
 
 Neste portfólio, também destaco a criação de sistemas complexos orquestrados nos últimos meses:
-- **Agro PDF Extractor:** Pipeline offline-first integrado a modelos LLM (Gemma 3 local) para extração e sanitização de dados agrícolas.
-- **GeoAlerta:** Ecossistema de Defesa Civil e Gabinete de Crise modular (PWA cidadão 1-clique com GPS nativo, triagem geoespacial automatizada por manchas de inundação com PostGIS/Turf.js, mapa tático Leaflet em tempo real, telemetria GPS de equipes e gestão integrada de abrigos inclusivos e donativos).
 - **TechFitness:** Ecossistema SaaS completo de consultoria esportiva com Next.js 16, gamificação RPG, motor de gráficos biométricos SVG e prescrição periodizada com Copilot de IA.
 - **Arandu:** Portal de curadoria automatizada via Web Scraping com Multi-Agent AI (Gemini API).
-- **Radar Global v3.1:** Monitoramento geopolítico via extração paralela (multithreading) de 14 fontes simultâneas.
+- **[Radar Global](https://cassianoomotta.github.io/app-noticias/):** Monitoramento geopolítico com coleta paralela de 14 fontes RSS, atualização agendada pelo GitHub Actions e publicação no GitHub Pages.
+- **GeoAlerta (em desenvolvimento)** reúne registros de ocorrências, mapas e a gestão de equipes e abrigos em um painel de Defesa Civil.
+- **Adaptador de Currículo para Vagas (em desenvolvimento)** cruza a descrição da vaga com um currículo do LinkedIn e gera uma versão em PDF.
+- **Agro PDF Extractor (em desenvolvimento)** usa extração de texto e modelos locais para estruturar dados de documentos agrícolas.
+
+## Landing pages
+
+- **Ju Eventos (em desenvolvimento)** reúne uma galeria de decoração, um catálogo de peças e um montador de pedidos de orçamento pelo WhatsApp. [Acessar Ju Eventos](https://ju-eventos.netlify.app/)
 
 ## 📬 Contato
 
