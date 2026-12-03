@@ -321,9 +321,9 @@ function ProjectCardGallery({ screenshots, onOpenModal, projectTitle }) {
   );
 }
 
-function ProjectTechnologies({ technologies, label }) {
+function ProjectTechnologies({ technologies }) {
   return (
-    <ul className="project-tech mono-text" aria-label={label}>
+    <ul className="project-tech mono-text" aria-label="Tecnologias do projeto">
       {technologies.map(technology => (
         <li key={technology} className="tech-badge">{technology}</li>
       ))}
@@ -333,8 +333,6 @@ function ProjectTechnologies({ technologies, label }) {
 
 function ProjectCard({ project, onOpenModal }) {
   const inDevelopment = project.status === 'EM_DESENVOLVIMENTO';
-  const featuredTechnologies = project.tech.slice(0, 4);
-  const otherTechnologies = project.tech.slice(4);
 
   return (
     <article className="project-card">
@@ -370,15 +368,12 @@ function ProjectCard({ project, onOpenModal }) {
           </summary>
           <div className="project-disclosure-content">
             <p>{project.details}</p>
-            {otherTechnologies.length > 0 && (
-              <ProjectTechnologies technologies={otherTechnologies} label="Outras tecnologias" />
-            )}
           </div>
         </details>
       </div>
 
       <div className="project-details">
-        <ProjectTechnologies technologies={featuredTechnologies} label="Tecnologias principais" />
+        <ProjectTechnologies technologies={project.tech} />
 
         <div className="project-links">
           {project.demoUrl && (
